@@ -1,0 +1,102 @@
+{
+  "tpch_q01": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q03": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q04": {
+    "category": "tpch",
+    "expected_antipattern": "correlated EXISTS"
+  },
+  "tpch_q05": {
+    "category": "tpch",
+    "expected_antipattern": "6-way join order"
+  },
+  "tpch_q06": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q10": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q12": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q14": {
+    "category": "tpch",
+    "expected_antipattern": "none (reference query)"
+  },
+  "tpch_q18": {
+    "category": "tpch",
+    "expected_antipattern": "IN (subquery with HAVING)"
+  },
+  "anti_a01": {
+    "category": "anti",
+    "expected_antipattern": "function on filter column (year/month blocks zonemap pruning)"
+  },
+  "anti_a02": {
+    "category": "anti",
+    "expected_antipattern": "correlated scalar subquery per row"
+  },
+  "anti_a04": {
+    "category": "anti",
+    "expected_antipattern": "IN (subquery) where a semi-join is clearer"
+  },
+  "anti_a05": {
+    "category": "anti",
+    "expected_antipattern": "unneeded DISTINCT (o_orderkey is a key)"
+  },
+  "anti_a06": {
+    "category": "anti",
+    "expected_antipattern": "OR in join condition forces nested-loop join (CHECK RUNTIME at your scale factor)"
+  },
+  "anti_a07": {
+    "category": "anti",
+    "expected_antipattern": "late filtering: aggregate everything, filter afterwards"
+  },
+  "anti_a08": {
+    "category": "anti",
+    "expected_antipattern": "NOT IN (subquery): NULL-sensitive, slow anti-join form"
+  },
+  "anti_a09": {
+    "category": "anti",
+    "expected_antipattern": "HAVING on a grouping column (belongs in WHERE)"
+  },
+  "anti_a11": {
+    "category": "anti",
+    "expected_antipattern": "UNION (dedup) over disjoint scans; naive UNION ALL changes results"
+  },
+  "anti_a12": {
+    "category": "anti",
+    "expected_antipattern": "self-join to get max per group (window/qualify alternative; ties matter)"
+  },
+  "anti_a14": {
+    "category": "anti",
+    "expected_antipattern": "correlated scalar subquery in SELECT list"
+  },
+  "anti_a15": {
+    "category": "anti",
+    "expected_antipattern": "three scans of the same table (single conditional-aggregate scan possible)"
+  },
+  "opt_o01": {
+    "category": "optimal",
+    "expected_antipattern": "none: expected verdict = no change needed"
+  },
+  "opt_o02": {
+    "category": "optimal",
+    "expected_antipattern": "none: expected verdict = no change needed"
+  },
+  "opt_o03": {
+    "category": "optimal",
+    "expected_antipattern": "none: expected verdict = no change needed"
+  },
+  "opt_o04": {
+    "category": "optimal",
+    "expected_antipattern": "none: expected verdict = no change needed"
+  }
+}
