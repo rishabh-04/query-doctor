@@ -4,3 +4,5 @@ data/*.duckdb
 data/*.wal
 runs/
 *.pyc
+
+.env
